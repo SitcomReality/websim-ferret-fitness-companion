@@ -355,27 +355,11 @@ function celebrateMilestone(milestone) {
 
 // Launch confetti
 function launchConfetti() {
-    const confettiCanvas = document.createElement('canvas');
-    confettiCanvas.id = 'confetti-canvas';
-    confettiCanvas.style.position = 'absolute';
-    confettiCanvas.style.top = '0';
-    confettiCanvas.style.left = '0';
-    confettiCanvas.style.width = '100%';
-    confettiCanvas.style.height = '100%';
-    confettiCanvas.style.pointerEvents = 'none';
-    confettiCanvas.style.zIndex = '100';
-    
-    document.body.appendChild(confettiCanvas);
-    
     confetti({
         particleCount: 100,
         spread: 70,
         origin: { y: 0.6 }
     });
-    
-    setTimeout(() => {
-        document.body.removeChild(confettiCanvas);
-    }, 3000);
 }
 
 // Calculate consecutive logging days
