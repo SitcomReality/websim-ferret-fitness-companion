@@ -1,4 +1,4 @@
-import confetti from 'confetti-js';
+import * as confetti from 'confetti-js';
 
 // Main application state
 const state = {
@@ -451,4 +451,3 @@ function formatDate(dateString) {
 
 // Initialize the application
 document.addEventListener('DOMContentLoaded', init);
-
