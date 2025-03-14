@@ -1,5 +1,4 @@
-import * as confettiModule from 'https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js';
-const confetti = confettiModule.default || confettiModule;
+import confetti from 'https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js';
 
 // Main application state
 const state = {
