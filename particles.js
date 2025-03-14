@@ -8,7 +8,7 @@ class Particle {
         this.x = x;
         this.y = y;
         this.size = options.size || Math.random() * 10 + 5;
-        this.speedX = options.speedX || Math.random() * 6 - 3;
+        this.speedX = options.speedX || Math.random() * 12 - 6;
         this.speedY = options.speedY || Math.random() * -15 - 5;
         this.gravity = options.gravity || 0.5;
         this.rotation = Math.random() * 360;
@@ -161,12 +161,13 @@ class ParticleSystem {
 
 // Helper function to generate random colors
 function getRandomColor() {
-    const letters = '0123456789ABCDEF';
-    let color = '#';
-    for (let i = 0; i < 6; i++) {
-        color += letters[Math.floor(Math.random() * 16)];
-    }
-    return color;
+    const colors = [
+        '#FF5252', '#FF4081', '#E040FB', '#7C4DFF', 
+        '#536DFE', '#448AFF', '#40C4FF', '#18FFFF',
+        '#64FFDA', '#69F0AE', '#B2FF59', '#EEFF41',
+        '#FFFF00', '#FFD740', '#FFAB40', '#FF6E40'
+    ];
+    return colors[Math.floor(Math.random() * colors.length)];
 }
 
 // Create a singleton instance

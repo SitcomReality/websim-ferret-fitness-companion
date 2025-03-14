@@ -2,7 +2,8 @@
 const state = {
     goal: null,
     logs: [],
-    initialized: false
+    initialized: false,
+    theme: localStorage.getItem('ferretFitnessTheme') || 'light'
 };
 
 // DOM Elements
@@ -72,7 +73,7 @@ function setupEventListeners() {
         
         // Basic validation
         if (Math.abs(startingWeight - targetWeight) > 20) {
-            alert("For safety, please set a goal within 20kg of your starting weight.");
+            notificationSystem.warning("For safety, please set a goal within 20kg of your starting weight.");
             return;
         }
         
@@ -122,15 +123,46 @@ function setupEventListeners() {
     
     // Reset journey
     elements.resetJourney.addEventListener('click', function() {
-        if (confirm("Are you sure you want to reset your journey? All data will be lost.")) {
-            resetApplication();
+        const confirmId = notificationSystem.warning("Are you sure you want to reset your journey? All data will be lost.", 10000);
+        
+        // Create confirmation buttons
+        const notification = document.getElementById(confirmId);
+        if (notification) {
+            const buttonContainer = document.createElement('div');
+            buttonContainer.style.marginTop = '10px';
+            buttonContainer.style.display = 'flex';
+            buttonContainer.style.gap = '10px';
+            
+            const confirmButton = document.createElement('button');
+            confirmButton.className = 'btn warning';
+            confirmButton.textContent = 'Reset';
+            confirmButton.style.marginRight = '10px';
+            
+            const cancelButton = document.createElement('button');
+            cancelButton.className = 'btn secondary';
+            cancelButton.textContent = 'Cancel';
+            
+            buttonContainer.appendChild(confirmButton);
+            buttonContainer.appendChild(cancelButton);
+            notification.querySelector('.notification-message').appendChild(buttonContainer);
+            
+            // Clear auto-close timeout
+            notification.querySelector('.notification-progress').style.animation = 'none';
+            
+            confirmButton.addEventListener('click', function() {
+                resetApplication();
+                notificationSystem.close(confirmId);
+            });
+            
+            cancelButton.addEventListener('click', function() {
+                notificationSystem.close(confirmId);
+            });
         }
     });
     
     // Download share
     elements.downloadShare.addEventListener('click', function() {
-        // This is a placeholder for actual image download functionality
-        alert("In a full implementation, this would generate and download a shareable image!");
+        notificationSystem.info("In a full implementation, this would generate and download a shareable image!");
     });
     
     // Close modal when clicking outside
@@ -139,6 +171,12 @@ function setupEventListeners() {
             elements.shareModal.classList.add('hidden');
         }
     });
+    
+    // Theme toggle
+    document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+    
+    // Apply saved theme on load
+    applyTheme(state.theme);
 }
 
 // Add a weight log
@@ -346,7 +384,7 @@ function celebrateMilestone(milestone) {
         launchParticles();
         
         setTimeout(() => {
-            alert(`🎉 Congratulations! You've reached a new 0.5kg mark on your journey!`);
+            notificationSystem.success(`🎉 Congratulations! You've reached a new 0.5kg mark on your journey!`);
         }, 500);
     }
 }
@@ -429,7 +467,44 @@ function formatDate(dateString) {
     return date.toLocaleDateString();
 }
 
+// Toggle theme between light and dark
+function toggleTheme() {
+    state.theme = state.theme === 'light' ? 'dark' : 'light';
+    applyTheme(state.theme);
+    localStorage.setItem('ferretFitnessTheme', state.theme);
+}
+
+// Apply theme to document
+function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    
+    // Update theme toggle icon
+    const themeToggle = document.getElementById('theme-toggle');
+    if (theme === 'dark') {
+        themeToggle.innerHTML = `
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+        `;
+    } else {
+        themeToggle.innerHTML = `
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+        `;
+    }
+}
+
 import { particleSystem } from './particles.js';
+import { notificationSystem } from './notifications.js';
 
 // Initialize the application
 document.addEventListener('DOMContentLoaded', init);
