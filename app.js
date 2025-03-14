@@ -1,4 +1,4 @@
-import * as confetti from 'confetti-js';
+import confetti from 'confetti-js';
 
 // Main application state
 const state = {
@@ -377,8 +377,7 @@ function launchConfetti() {
     
     document.body.appendChild(confettiCanvas);
     
-    const confettiInstance = confetti.create(confettiCanvas, confettiSettings);
-    confettiInstance();
+    confetti(confettiCanvas, confettiSettings);
     
     setTimeout(() => {
         document.body.removeChild(confettiCanvas);
