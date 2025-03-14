@@ -1,5 +1,3 @@
-import confetti from 'https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js';
-
 // Main application state
 const state = {
     goal: null,
@@ -345,7 +343,7 @@ function checkForMilestone(log) {
 // Celebrate milestone
 function celebrateMilestone(milestone) {
     if (milestone.type === "segment") {
-        launchConfetti();
+        launchParticles();
         
         setTimeout(() => {
             alert(`🎉 Congratulations! You've reached a new 0.5kg mark on your journey!`);
@@ -353,12 +351,17 @@ function celebrateMilestone(milestone) {
     }
 }
 
-// Launch confetti
-function launchConfetti() {
-    confetti({
-        particleCount: 100,
-        spread: 70,
-        origin: { y: 0.6 }
+// Launch particles
+function launchParticles() {
+    particleSystem.emit('50%', '60%', 100, {
+        types: ['circle', 'square', 'emoji'],
+        emojis: ['🎉', '✨', '🎊', '🌟', '💫', '⭐', '🏆'],
+        colors: [
+            'var(--primary-color)', 
+            'var(--secondary-color)', 
+            'var(--accent-color)', 
+            'var(--success-color)'
+        ]
     });
 }
 
@@ -425,6 +428,8 @@ function formatDate(dateString) {
     const date = new Date(dateString);
     return date.toLocaleDateString();
 }
+
+import { particleSystem } from './particles.js';
 
 // Initialize the application
 document.addEventListener('DOMContentLoaded', init);
