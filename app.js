@@ -162,7 +162,8 @@ function setupEventListeners() {
     
     // Download share
     elements.downloadShare.addEventListener('click', function() {
-        notificationSystem.info("In a full implementation, this would generate and download a shareable image!");
+        const shareCard = document.getElementById('share-card');
+        downloadElementAsImage(shareCard, 'ferret-fitness-achievement.png');
     });
     
     // Close modal when clicking outside
@@ -505,6 +506,7 @@ function applyTheme(theme) {
 
 import { particleSystem } from './particles.js';
 import { notificationSystem } from './notifications.js';
+import { downloadElementAsImage } from './download-utils.js';
 
 // Initialize the application
 document.addEventListener('DOMContentLoaded', init);

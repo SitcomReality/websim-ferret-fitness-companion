@@ -233,7 +233,7 @@ input, textarea {
 }
 
 .tip-container {
-    background-color: #f8f8f8;
+    background-color: var(--card-color);
     padding: 15px;
     border-radius: var(--border-radius);
     margin-top: 20px;
