@@ -1,4 +1,4 @@
-import confetti from 'confetti-js';
+import confetti from 'https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js';
 
 // Main application state
 const state = {
@@ -355,16 +355,6 @@ function celebrateMilestone(milestone) {
 
 // Launch confetti
 function launchConfetti() {
-    const confettiSettings = { 
-        target: 'progress-tracker',
-        max: 100,
-        size: 1.5,
-        animate: true,
-        props: ['circle', 'square'],
-        colors: [[165, 104, 246], [230, 61, 135], [0, 199, 228], [253, 214, 126]],
-        clock: 25
-    };
-    
     const confettiCanvas = document.createElement('canvas');
     confettiCanvas.id = 'confetti-canvas';
     confettiCanvas.style.position = 'absolute';
@@ -377,7 +367,11 @@ function launchConfetti() {
     
     document.body.appendChild(confettiCanvas);
     
-    confetti(confettiCanvas, confettiSettings);
+    confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 }
+    });
     
     setTimeout(() => {
         document.body.removeChild(confettiCanvas);
