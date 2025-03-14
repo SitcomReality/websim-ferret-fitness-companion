@@ -1,0 +1,129 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ferret Fitness Companion</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="importmap">
+        {
+            "imports": {
+                "confetti-js": "https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Ferret Fitness Companion</h1>
+            <p class="tagline">Your playful, private weight journey buddy</p>
+        </header>
+
+        <div class="main-content">
+            <div id="goal-setup" class="card">
+                <h2>Set Your Goal</h2>
+                <form id="goal-form">
+                    <div class="form-group">
+                        <label for="starting-weight">Starting Weight (kg):</label>
+                        <input type="number" id="starting-weight" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="target-weight">Target Weight (kg):</label>
+                        <input type="number" id="target-weight" step="0.1" required>
+                    </div>
+                    <button type="submit" class="btn primary">Start Journey</button>
+                </form>
+            </div>
+            
+            <div id="progress-tracker" class="card hidden">
+                <h2>Your Progress Journey</h2>
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span id="start-weight-display">Start: 0kg</span>
+                        <span id="current-weight-display">Current: 0kg</span>
+                        <span id="goal-weight-display">Goal: 0kg</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar">
+                            <div class="segments-container" id="segments-container"></div>
+                            <div id="ferret-marker" class="ferret-marker">
+                                <svg class="ferret-svg" viewBox="0 0 100 50" width="40" height="30">
+                                    <!-- Simple placeholder ferret -->
+                                    <ellipse cx="50" cy="30" rx="40" ry="15" fill="#d9b38c" />
+                                    <ellipse cx="80" cy="25" rx="15" ry="10" fill="#d9b38c" />
+                                    <circle cx="85" cy="22" r="2" fill="black" />
+                                    <ellipse cx="20" cy="35" rx="10" ry="5" fill="#d9b38c" />
+                                </svg>
+                            </div>
+                            <div id="goal-marker" class="goal-marker">
+                                <svg viewBox="0 0 40 40" width="40" height="40">
+                                    <!-- Simple goal icon -->
+                                    <circle cx="20" cy="20" r="18" fill="#ffde7d" stroke="#f4a261" stroke-width="2" />
+                                    <text x="20" y="25" text-anchor="middle" font-size="20">🏆</text>
+                                </svg>
+                            </div>
+                        </div>
+                        <div id="history-paw-prints" class="paw-prints-container"></div>
+                    </div>
+                    <div id="tip-container" class="tip-container">
+                        <p id="tip-text">Ready to start your journey? Log your first weight!</p>
+                    </div>
+                </div>
+                
+                <div class="log-weight-form">
+                    <h3>Log Today's Weight</h3>
+                    <form id="log-form">
+                        <div class="form-group">
+                            <label for="current-weight">Weight (kg):</label>
+                            <input type="number" id="current-weight" step="0.1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="log-notes">Notes (optional):</label>
+                            <textarea id="log-notes" rows="2"></textarea>
+                        </div>
+                        <button type="submit" class="btn primary">Save Log</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div id="history-card" class="card hidden">
+                <h2>Weight History</h2>
+                <div id="history-container" class="history-container">
+                    <!-- Weight logs will be displayed here -->
+                </div>
+                <button id="share-progress" class="btn secondary">Share Achievement</button>
+                <button id="reset-journey" class="btn warning">Reset Journey</button>
+            </div>
+        </div>
+        
+        <div id="share-modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close-button">&times;</span>
+                <h2>Share Your Achievement</h2>
+                <div id="share-card" class="share-card">
+                    <div class="share-ferret">
+                        <svg class="ferret-svg celebration" viewBox="0 0 100 50" width="80" height="60">
+                            <!-- Simple ferret with party hat -->
+                            <ellipse cx="50" cy="30" rx="40" ry="15" fill="#d9b38c" />
+                            <ellipse cx="80" cy="25" rx="15" ry="10" fill="#d9b38c" />
+                            <circle cx="85" cy="22" r="2" fill="black" />
+                            <ellipse cx="20" cy="35" rx="10" ry="5" fill="#d9b38c" />
+                            <!-- Party hat -->
+                            <path d="M85,15 L95,5 L75,5 Z" fill="#ff9aa2" />
+                        </svg>
+                    </div>
+                    <p id="share-text">I've made progress on my wellness journey!</p>
+                </div>
+                <button id="download-share" class="btn primary">Download Image</button>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Ferret Fitness Companion - Your data stays on your device</p>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
