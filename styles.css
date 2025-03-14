@@ -232,15 +232,6 @@ input, textarea {
     opacity: 1;
 }
 
-.tip-container {
-    background-color: var(--card-color);
-    padding: 15px;
-    border-radius: var(--border-radius);
-    margin-top: 20px;
-    font-style: italic;
-    text-align: center;
-}
-
 /* History styling */
 .history-container {
     max-height: 300px;
@@ -256,6 +247,18 @@ input, textarea {
 
 .history-item:last-child {
     border-bottom: none;
+}
+
+.starting-weight-display {
+    position: sticky;
+    top: 0;
+    background-color: var(--card-color);
+    font-weight: bold;
+    padding: 10px;
+    border-bottom: 2px solid var(--primary-color);
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
 }
 
 .history-date {
@@ -319,6 +322,17 @@ input, textarea {
 #download-share {
     margin-top: 15px;
     width: 100%;
+}
+
+/* Tip container */
+.tip-container {
+    background-color: var(--card-color);
+    padding: 15px;
+    border-radius: var(--border-radius);
+    margin-top: 20px;
+    font-style: italic;
+    text-align: center;
+    color: var(--text-color);
 }
 
 /* Footer */

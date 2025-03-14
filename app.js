@@ -107,7 +107,6 @@ function setupEventListeners() {
         
         saveData();
         updateUI();
-        generateTip();
     });
     
     // Share button
@@ -223,6 +222,9 @@ function updateUI() {
     
     // Update paw prints
     updatePawPrints();
+    
+    // Update tip
+    updateTip();
 }
 
 // Update progress bar
@@ -301,8 +303,23 @@ function updatePawPrints() {
 function updateHistoryLogs() {
     elements.historyContainer.innerHTML = '';
     
+    // Add starting weight display at top with sticky position
+    const startingWeightDisplay = document.createElement('div');
+    startingWeightDisplay.className = 'starting-weight-display';
+    startingWeightDisplay.innerHTML = `
+        <div>Starting Weight (${formatDate(state.goal.createdAt)})</div>
+        <div class="history-weight">${state.goal.startWeight}kg</div>
+    `;
+    elements.historyContainer.appendChild(startingWeightDisplay);
+    
     // Display logs in reverse chronological order
     [...state.logs].reverse().forEach(log => {
+        // Skip the first log if it's the starting weight to avoid duplication
+        if (log === state.logs[0] && log.weight === state.goal.startWeight && 
+            log.notes === "Starting weight") {
+            return;
+        }
+        
         const logItem = document.createElement('div');
         logItem.className = 'history-item';
         
@@ -318,40 +335,14 @@ function updateHistoryLogs() {
     });
 }
 
-// Generate a tip based on progress
-function generateTip() {
-    if (state.logs.length < 2) {
-        elements.tipText.textContent = "Log your weight regularly to track your progress!";
+// Update tip
+function updateTip() {
+    if (state.logs.length < 1) {
+        elements.tipText.textContent = "Ready to start your journey? Log your first weight!";
         return;
     }
     
-    const currentLog = state.logs[state.logs.length - 1];
-    const previousLog = state.logs[state.logs.length - 2];
-    const weightDifference = currentLog.weight - previousLog.weight;
-    
-    let tip = "";
-    
-    // Check if goal is to gain or lose weight
-    const isGainGoal = state.goal.targetWeight > state.goal.startWeight;
-    
-    // Calculate consecutive logging days
-    const consecutiveDays = calculateConsecutiveDays();
-    
-    // Generate appropriate tip
-    if (consecutiveDays >= 7) {
-        tip = `Amazing! You've logged ${consecutiveDays} days in a row - that's commitment! 🌟`;
-    } else if (Math.abs(weightDifference) < 0.1) {
-        // Plateau
-        tip = "Maintenance is progress too! How about trying a new healthy recipe this week? 🍲";
-    } else if ((isGainGoal && weightDifference > 0) || (!isGainGoal && weightDifference < 0)) {
-        // Progress toward goal
-        tip = `Great job! You're ${Math.abs(weightDifference).toFixed(1)}kg closer to your goal! Maybe celebrate with a short nature walk? 🌳`;
-    } else {
-        // Movement away from goal
-        tip = "Every journey has its ups and downs. Remember, consistency matters more than any single day! 💪";
-    }
-    
-    elements.tipText.textContent = tip;
+    elements.tipText.textContent = generateTip(state.logs, state.goal);
 }
 
 // Check for milestone
@@ -404,27 +395,8 @@ function launchParticles() {
     });
 }
 
-// Calculate consecutive logging days
-function calculateConsecutiveDays() {
-    if (state.logs.length < 2) return state.logs.length;
-    
-    let consecutiveDays = 1;
-    let previousDate = new Date(state.logs[state.logs.length - 1].date);
-    
-    for (let i = state.logs.length - 2; i >= 0; i--) {
-        const currentDate = new Date(state.logs[i].date);
-        const dayDifference = Math.floor((previousDate - currentDate) / (1000 * 60 * 60 * 24));
-        
-        if (dayDifference === 1) {
-            consecutiveDays++;
-            previousDate = currentDate;
-        } else {
-            break;
-        }
-    }
-    
-    return consecutiveDays;
-}
+// Generate a tip based on progress
+import { generateTip } from './tips.js';
 
 // Update share card
 function updateShareCard() {
